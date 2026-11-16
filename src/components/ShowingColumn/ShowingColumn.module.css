@@ -7,11 +7,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
-  margin: 0 0 4px;
-  padding-bottom: 8px;
+  gap: 0 var(--space-2);
+  margin: 0 0 var(--space-1);
+  padding-bottom: var(--space-2);
   border-bottom: 2px solid var(--ink);
-  font-size: 20px;
+  font-size: var(--text-l);
   font-weight: 800;
   letter-spacing: -0.01em;
 }
@@ -19,7 +19,7 @@
 .row {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
   min-height: 44px;
   border-bottom: 1px solid var(--line-soft);
@@ -28,7 +28,7 @@
 
 [data-posters] .row {
   grid-template-columns: 48px 48px minmax(0, 1fr) auto;
-  padding-block: 6px;
+  padding-block: var(--space-2);
 }
 
 .row:hover .title {
@@ -36,13 +36,13 @@
 }
 
 .time {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .title {
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -50,11 +50,11 @@
 }
 
 .screen {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
   white-space: nowrap;
 }
 
 .more {
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }

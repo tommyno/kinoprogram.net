@@ -10,7 +10,7 @@
 }
 
 .date {
-  font-size: 13px;
+  font-size: var(--text-m);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted);

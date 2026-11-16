@@ -1,5 +1,5 @@
 .title {
-  font-size: clamp(28px, 5vw, 48px);
+  font-size: var(--text-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.5;
@@ -15,7 +15,7 @@
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   letter-spacing: inherit;
 }
 

@@ -2,7 +2,7 @@
   align-self: flex-start;
   padding: 0;
   min-height: 32px;
-  font-size: 13px;
+  font-size: var(--text-m);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

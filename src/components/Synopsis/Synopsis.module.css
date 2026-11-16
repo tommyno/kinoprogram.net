@@ -1,7 +1,7 @@
 /* Source line breaks are kept */
 .synopsis {
   max-width: 65ch;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.5;
   white-space: pre-line;
 }

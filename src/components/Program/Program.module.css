@@ -7,13 +7,13 @@
    switch takes no room */
 .bar {
   display: grid;
-  row-gap: 8px;
+  row-gap: var(--space-2);
 }
 
 /* On phones the page gap below the switch is cut to the space above it */
 .posterSwitch {
   justify-self: start;
-  margin-bottom: calc(8px - var(--page-gap));
+  margin-bottom: calc(var(--space-2) - var(--page-gap));
 }
 
 @media (min-width: 640px) {
@@ -24,7 +24,7 @@
   /* Carries on the tab row's line under it */
   .posterSwitch {
     margin-bottom: 0;
-    padding-left: 16px;
+    padding-left: var(--space-4);
     border-bottom: 1px solid var(--line-strong);
   }
 }
@@ -35,10 +35,10 @@
 }
 
 .empty {
-  padding: 48px 16px;
+  padding: var(--space-12) var(--space-4);
   border: 1px dashed var(--line-strong);
   border-radius: 8px;
   text-align: center;
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--muted);
 }

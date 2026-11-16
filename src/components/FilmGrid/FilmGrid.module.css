@@ -1,25 +1,25 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
-  gap: 32px 16px;
+  gap: var(--space-8) var(--space-4);
   align-items: start;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .heading {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 700;
   line-height: 1.25;
 }
@@ -33,37 +33,37 @@
 }
 
 .meta {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
 }
 
 .times {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .row {
   display: grid;
   /* Times use tabular figures, so an auto column lines up across rows */
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 6px;
+  gap: var(--space-2);
   align-items: center;
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   text-decoration: none;
 }
 
 .time {
-  font-size: 13px;
+  font-size: var(--text-m);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .where {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;

@@ -3,12 +3,12 @@
   align-items: center;
   width: 100%;
   min-height: 44px;
-  margin: 0 0 16px;
-  padding: 0 16px;
+  margin: 0 0 var(--space-4);
+  padding: 0 var(--space-4);
   border: 1px dashed var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--past-bg);
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
   text-align: left;
 }
@@ -16,18 +16,18 @@
 .hour {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  padding-bottom: 16px;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
 }
 
 /* Only between hours: the first visible one lines up with the other views under the tab bar */
 .hour:not([hidden]) ~ .hour {
-  padding-top: 16px;
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
 
 .hourLabel {
-  font-size: 26px;
+  font-size: var(--text-xl);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -37,7 +37,7 @@
 .rows {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 0 24px;
+  gap: 0 var(--space-6);
   /* Clips the bottom line of the last row in every column, which would double up with the next hour's line */
   clip-path: inset(-100vmax -100vmax 0);
 }
@@ -45,7 +45,7 @@
 .row {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   align-items: center;
   min-height: 48px;
   margin-bottom: -1px;
@@ -55,7 +55,7 @@
 
 [data-posters] .row {
   grid-template-columns: 48px 48px minmax(0, 1fr);
-  padding-block: 6px;
+  padding-block: var(--space-2);
 }
 
 .row:hover .title {
@@ -63,7 +63,7 @@
 }
 
 .time {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -82,18 +82,18 @@
 }
 
 .title {
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
 }
 
 .where {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
 }
 
 @media (max-width: 480px) {
   .hour {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: var(--space-1);
   }
 }

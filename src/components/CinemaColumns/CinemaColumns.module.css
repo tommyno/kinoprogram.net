@@ -1,7 +1,7 @@
 .nameLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   text-decoration: none;
 }
 
@@ -15,10 +15,10 @@
 }
 
 .laterHeading {
-  margin: 0 0 4px;
-  padding-bottom: 8px;
+  margin: 0 0 var(--space-1);
+  padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--line-strong);
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
   color: var(--muted);
 }
@@ -27,7 +27,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 44px;
   border-bottom: 1px solid var(--line-soft);
   text-decoration: none;
@@ -38,7 +38,7 @@
 }
 
 .laterName {
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -46,7 +46,7 @@
 }
 
 .laterDay {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
   white-space: nowrap;
 }

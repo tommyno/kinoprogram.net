@@ -4,10 +4,10 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   /* Up to the top of the page, past its padding */
-  margin-top: -32px;
-  padding: 16px 0 32px;
+  margin-top: calc(-1 * var(--space-8));
+  padding: var(--space-4) 0 var(--space-8);
   color: var(--bg);
   /* The poster's shadow stops at the foot of the band instead of greying the page under it; the backdrop still runs out to the sides */
   overflow-y: clip;
@@ -36,7 +36,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: end;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 /* Lies on the backdrop like a printed poster: square corners and a soft shadow */
@@ -74,7 +74,7 @@
 .titleBlock {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -82,33 +82,33 @@
   grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 /* Director and cast, a line each */
 .credits {
   display: flex;
   flex-direction: column;
-  font-size: 13px;
+  font-size: var(--text-m);
   line-height: 1.5;
 }
 
 .title {
-  font-size: clamp(28px, 5vw, 48px);
+  font-size: var(--text-display);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 .meta {
-  font-size: 13px;
+  font-size: var(--text-m);
 }
 
 /* The trailer and the film's page at the source, as buttons of equal width on phones */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .actions > * {
@@ -142,8 +142,8 @@
 .day {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px 0;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -160,25 +160,25 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0 8px;
-  font-size: 16px;
+  gap: 0 var(--space-2);
+  font-size: var(--text-base);
   font-weight: 700;
 }
 
 .times {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .row {
   display: grid;
   /* Times use tabular figures, so an auto column lines up across rows */
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 6px;
+  gap: var(--space-2);
   align-items: center;
   min-height: 36px;
-  padding: 0 10px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   text-decoration: none;
@@ -201,14 +201,14 @@
 }
 
 .time {
-  font-size: 13px;
+  font-size: var(--text-m);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .where,
 .screen {
-  font-size: 12px;
+  font-size: var(--text-s);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -225,7 +225,7 @@
   .header {
     display: flex;
     align-items: flex-end;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   /* The text sits at the poster's foot, but the poster stays at the top when opened text grows past it */
@@ -245,7 +245,7 @@
   .heading {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-4);
     min-width: 0;
   }
 
@@ -254,14 +254,14 @@
   }
 
   .trailer {
-    padding: 24px var(--gutter);
+    padding: var(--space-6) var(--gutter);
   }
 
   /* The day name lines up with the first row of times */
   .day {
     flex-direction: row;
     align-items: flex-start;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .dayHeading {

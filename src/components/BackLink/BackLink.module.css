@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 14px;
+  font-size: var(--text-m);
   font-weight: 600;
   text-decoration: none;
 }
