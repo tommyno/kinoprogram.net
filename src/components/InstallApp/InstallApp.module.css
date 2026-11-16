@@ -1,16 +1,14 @@
-/* A row of its own at the bottom of the footer */
 .button {
   display: none;
-  flex-basis: 100%;
+  align-self: flex-start;
   justify-content: center;
   align-items: center;
-  margin-top: 8px;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
 }

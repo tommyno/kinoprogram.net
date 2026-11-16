@@ -6,6 +6,13 @@
   padding-bottom: 24px;
 }
 
+/* The header and the first paragraph belong together, so closer than the sections */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .header {
   display: flex;
   flex-direction: column;

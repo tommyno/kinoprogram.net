@@ -1,6 +1,7 @@
 ---
 import BackLink from '@components/BackLink/BackLink.astro';
 import Footer from '@components/Footer/Footer.astro';
+import InstallApp from '@components/InstallApp/InstallApp.astro';
 import Base from '@layouts/Base.astro';
 import { CINEMAS, cinemaPath } from '@lib/cinemas.ts';
 import { listParts } from '@lib/display.ts';
@@ -19,15 +20,19 @@ const lede = 'Programmet til alle kinoene og filmklubbene i Oslo, samlet på ett
   <BackLink />
 
   <article class={styles.about}>
-    <header class={styles.header}>
-      <h1 class={styles.title}>Om Kinoprogram for Oslo</h1>
-      <p class={styles.lede}>{lede}</p>
-    </header>
+    <div class={styles.intro}>
+      <header class={styles.header}>
+        <h1 class={styles.title}>Om Kinoprogram for Oslo</h1>
+        <p class={styles.lede}>{lede}</p>
+      </header>
 
-    <p class={styles.prose}>
-      Kinoprogram.net er et rent idealistisk prosjekt laget av filmentusiaster for andre filmentusiaster. Film er best
-      på kino, og målet er å få frem alt det som vises av filmer i Oslo.
-    </p>
+      <p class={styles.prose}>
+        Kinoprogram.net er et rent idealistisk prosjekt laget av filmentusiaster for andre filmentusiaster. Film er best
+        på kino, og målet er å få frem alt det som vises av filmer i Oslo.
+      </p>
+    </div>
+
+    <InstallApp />
 
     <div class={styles.columns}>
       {[
