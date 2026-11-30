@@ -7,6 +7,8 @@ const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 // https://astro.build/config
 export default defineConfig({
   site: productionHost ? `https://${productionHost}` : 'http://localhost:3000',
+  // As the links are written; vercel.json redirects addresses with a slash
+  trailingSlash: 'never',
   server: { port: 3000 },
   // Fetches a page on hover or tap, so it is ready by the time the click lands
   prefetch: { prefetchAll: true },
