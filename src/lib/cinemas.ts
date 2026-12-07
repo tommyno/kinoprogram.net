@@ -4,7 +4,6 @@ import { CINEMA as CINEMATEKET } from './sources/cinemateket.ts';
 import { CINEMA as DEICHMAN } from './sources/deichman.ts';
 import { CINEMA as OSLO_FILMRULLKLUBB } from './sources/oslofilmrullklubb.ts';
 import { CINEMA as OSLOMET_FILMKLUBB } from './sources/oslometfilmklubb.ts';
-import { CINEMA as REVIER } from './sources/revier.ts';
 import { CINEMA as SOMMERRO } from './sources/sommerro.ts';
 import { CINEMA as WEIRD_AND_WONDERFUL } from './sources/weirdandwonderful.ts';
 
@@ -61,13 +60,6 @@ export const CINEMAS: Cinema[] = [
     url: 'https://oslometfilmklubb.no',
     address: 'Pilestredet 32, 0166 Oslo',
     about: 'Studentfilmklubb i Lille Auditorium på OsloMet. Visningene krever medlemskap i Norsk Filmklubbforbund.',
-    club: true,
-  },
-  {
-    name: REVIER,
-    url: 'https://www.revier.no/events/filmklubb',
-    address: 'Kongens gate 5, 0153 Oslo',
-    about: 'Filmklubb på hotellet Revier. Gratis visninger.',
     club: true,
   },
   { name: 'Ringen', url: 'https://www.nfkino.no/kino/ringen', address: 'Sannergata 6D, 0557 Oslo' },

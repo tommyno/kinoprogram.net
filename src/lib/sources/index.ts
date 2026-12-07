@@ -5,7 +5,6 @@ import { deichman } from './deichman.ts';
 import { filmweb } from './filmweb.ts';
 import { osloFilmrullklubb } from './oslofilmrullklubb.ts';
 import { osloMetFilmklubb } from './oslometfilmklubb.ts';
-import { revier } from './revier.ts';
 import { sommerro } from './sommerro.ts';
 import { weirdAndWonderful } from './weirdandwonderful.ts';
 
@@ -15,7 +14,6 @@ export const SOURCES: Source[] = [
   cinemateket,
   cinemaNeuf,
   deichman,
-  revier,
   osloFilmrullklubb,
   osloMetFilmklubb,
   sommerro,
