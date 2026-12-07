@@ -81,8 +81,6 @@ describe('filmwebProgram', () => {
           lengthInMinutes: 100,
           rating: null,
           sanityImagePosterUrl: 'https://cdn.sanity.io/p.jpg',
-          synopsisIngress: '<i>Om filmen.</i>',
-          synopsisBodyText: 'Lang tekst.',
         },
       ],
     );
@@ -91,7 +89,6 @@ describe('filmwebProgram', () => {
       slug: 'film',
       minutes: 100,
       ageRating: '12 år',
-      synopsis: 'Om filmen.',
       pageUrl: 'https://www.filmweb.no/film/EDI1',
     });
     // No size in the file name, so it can't be resized
@@ -110,8 +107,6 @@ describe('filmwebProgram', () => {
           lengthInMinutes: 100,
           rating: null,
           sanityImagePosterUrl: 'https://cdn.sanity.io/p-1128x1670.jpg?auto=format',
-          synopsisIngress: null,
-          synopsisBodyText: null,
         },
       ],
     );
@@ -130,8 +125,6 @@ describe('filmwebProgram', () => {
       lengthInMinutes: 100,
       rating: null,
       sanityImagePosterUrl: null,
-      synopsisIngress: null,
-      synopsisBodyText: null,
     });
     expect(programOf([show({})], [movie('Coyote vs. Acme', '')]).films.EDI1).toMatchObject({
       originalTitle: 'Coyote vs. Acme',
@@ -149,26 +142,6 @@ describe('filmwebProgram', () => {
         [{ ...movie('Zodiac (2007)', ''), premiere: '0001-01-01T00:00:00' }],
       ).films.EDI1.year,
     ).toBe(2007);
-  });
-
-  it('falls back to the body text when a film has no ingress', () => {
-    const result = programOf(
-      [show({})],
-      [
-        {
-          mainVersionId: 'EDI1',
-          titleOriginal: null,
-          productionYear: null,
-          premiere: null,
-          lengthInMinutes: 100,
-          rating: null,
-          sanityImagePosterUrl: null,
-          synopsisIngress: '',
-          synopsisBodyText: 'Første avsnitt.\n\nAndre avsnitt.',
-        },
-      ],
-    );
-    expect(result.films.EDI1.synopsis).toBe('Første avsnitt.\n\nAndre avsnitt.');
   });
 });
 

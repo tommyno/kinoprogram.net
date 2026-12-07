@@ -5,6 +5,7 @@ import {
   findMatch,
   lookupKey,
   pickCredits,
+  pickSynopsis,
   pickTrailer,
   type SearchResult,
   searchTitles,
@@ -122,6 +123,21 @@ describe('pickCredits', () => {
   });
 });
 
+describe('pickSynopsis', () => {
+  const translation = (iso_639_1: string, overview: string) => ({ iso_639_1, data: { overview } });
+
+  it('prefers the Norwegian overview to the English one', () => {
+    expect(pickSynopsis('In English.', [translation('sv', 'På svenska.'), translation('no', 'På norsk.')])).toBe(
+      'På norsk.',
+    );
+    expect(pickSynopsis('In English.', [translation('nb', ''), translation('sv', 'På svenska.')])).toBe('In English.');
+  });
+
+  it('gives none when both are empty', () => {
+    expect(pickSynopsis('', [])).toBeUndefined();
+  });
+});
+
 describe('pickTrailer', () => {
   it('prefers a Norwegian trailer, then an official one', () => {
     expect(pickTrailer([video({ key: 'en' }), video({ key: 'no', iso_639_1: 'no', official: false })])).toBe('no');
@@ -164,11 +180,20 @@ describe('fetchTmdb', () => {
     ]);
   });
 
-  it("keeps the source's own poster", async () => {
+  it("keeps the source's own poster and synopsis", async () => {
     vi.stubGlobal('fetch', vi.fn());
-    const films = { a: film({ posterUrl: 'own.jpg', posterSize: { width: 500, height: 750 } }) };
-    const cache = { [lookupKey(films.a)]: { at: now, film: { trailer: 'abc', ...poster } } };
-    expect((await fetchTmdb(films, 'token', cache, now)).films).toEqual({ a: { trailer: 'abc' } });
+    const films = {
+      a: film({ posterUrl: 'own.jpg', posterSize: { width: 500, height: 750 }, synopsis: 'Egen.' }),
+      b: film({ title: 'Uten' }),
+    };
+    const cache = {
+      [lookupKey(films.a)]: { at: now, film: { trailer: 'abc', synopsis: 'TMDB.', ...poster } },
+      [lookupKey(films.b)]: { at: now, film: { trailer: 'abc', synopsis: 'TMDB.', ...poster } },
+    };
+    expect((await fetchTmdb(films, 'token', cache, now)).films).toEqual({
+      a: { trailer: 'abc' },
+      b: { trailer: 'abc', synopsis: 'TMDB.', ...poster },
+    });
   });
 
   it('looks up a miss again sooner than a match', async () => {

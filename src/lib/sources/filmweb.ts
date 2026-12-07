@@ -20,7 +20,7 @@ const PROGRAM_QUERY = `query Program($location: String) {
   movieQuery {
     getCurrentMovies(location: $location) {
       mainVersionId titleOriginal productionYear premiere lengthInMinutes rating
-      sanityImagePosterUrl synopsisIngress synopsisBodyText
+      sanityImagePosterUrl
     }
   }
 }`;
@@ -49,8 +49,6 @@ export const RawMovie = z.object({
   lengthInMinutes: z.number().nullable(),
   rating: z.string().nullable(),
   sanityImagePosterUrl: z.string().nullable(),
-  synopsisIngress: z.string().nullable(),
-  synopsisBodyText: z.string().nullable(),
 });
 export type RawMovie = z.infer<typeof RawMovie>;
 
@@ -114,11 +112,6 @@ function ageRating(rating: string | null): string | null {
   return r === 'Alle' ? 'Tillatt for alle' : r;
 }
 
-// A few ingresses have HTML in them, like <i>…</i>
-function plainText(value: string | null | undefined): string | null {
-  return orNull(value?.replace(/<[^>]+>/g, ''));
-}
-
 /** Filmweb turns letters outside Latin-1 into "?", as in "?? (Gunche)", which no search would find. */
 function originalTitle(movie: RawMovie | undefined): string | null {
   const title = orNull(movie?.titleOriginal);
@@ -163,8 +156,8 @@ export function filmwebProgram(snapshot: FilmwebSnapshot): Program {
       slug: slugify(title),
       minutes: show.lengthInMinutes || movie?.lengthInMinutes || null,
       ageRating: ageRating(show.rating) ?? ageRating(movie?.rating ?? null),
-      // Many films have only the long body text, no ingress
-      synopsis: plainText(movie?.synopsisIngress) ?? plainText(movie?.synopsisBodyText),
+      // TMDB's, added later: Filmweb's is often just a tagline
+      synopsis: null,
       ...poster(orNull(movie?.sanityImagePosterUrl)),
       pageUrl: FILM_URL + filmId,
       source: NAME,

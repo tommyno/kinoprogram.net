@@ -11,7 +11,7 @@ import { fetchTmdb, type TmdbCache, type TmdbFilm } from './tmdb.ts';
 const CACHE_DIR = '.cache';
 const CACHE_TTL_MS = 60 * 60 * 1000;
 // Unlike .cache, kept between Vercel builds, which restore node_modules. Bump the number when TmdbFilm changes
-const TMDB_CACHE = 'node_modules/.cache/oslokinoprogram/tmdb-2.json';
+const TMDB_CACHE = 'node_modules/.cache/oslokinoprogram/tmdb-4.json';
 
 async function isFresh(file: string): Promise<boolean> {
   try {
@@ -53,7 +53,7 @@ async function readTmdbCache(): Promise<TmdbCache> {
   }
 }
 
-/** TMDB is a bonus too: without a token, or if it fails, the films go without a trailer. */
+/** TMDB is a bonus too: without a token, or if it fails, the films go without a trailer or, from Filmweb, a synopsis. */
 async function loadTmdb(films: Record<string, Film>): Promise<Record<string, TmdbFilm>> {
   // Astro reads .env into import.meta.env, and Vercel's variables too; the dev server leaves process.env without it
   const token = import.meta.env.TMDB_TOKEN;
@@ -70,7 +70,7 @@ async function loadTmdb(films: Record<string, Film>): Promise<Record<string, Tmd
     await writeFile(TMDB_CACHE, JSON.stringify(result.cache));
     return result.films;
   } catch (error) {
-    await notifySlack(`TMDB failed, so the films have no trailers: ${errorMessage(error)}`);
+    await notifySlack(`TMDB failed, so the films have no trailers or Filmweb synopses: ${errorMessage(error)}`);
     console.warn(`Skipping TMDB: ${errorMessage(error)}`);
     return {};
   }

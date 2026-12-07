@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { errorMessage, fetchOk } from './http.ts';
 import type { Film, Person } from './program.ts';
 
-// The films' trailer, director and cast, and a poster for films without one, found by title and year. Needs a read access
+// The films' trailer, director and cast, and a synopsis and poster for films without one, found by title and year. Needs a read access
 // token from themoviedb.org
 const API = 'https://api.themoviedb.org/3';
 const PERSON_URL = 'https://www.themoviedb.org/person/';
@@ -45,10 +45,18 @@ export const Credits = z.object({
 });
 export type Credits = z.infer<typeof Credits>;
 
-// The film with its videos and credits appended, in one request
-const MovieData = z.object({ videos: z.object({ results: z.array(Video) }), credits: Credits });
+export const Translation = z.object({ iso_639_1: z.string(), data: z.object({ overview: z.string() }) });
+export type Translation = z.infer<typeof Translation>;
 
-export type TmdbFilm = Partial<Pick<Film, 'trailer' | 'directors' | 'cast' | 'posterUrl' | 'posterSize'>>;
+// The film, with its English overview, and its videos, credits and translations appended, in one request
+const MovieData = z.object({
+  overview: z.string(),
+  videos: z.object({ results: z.array(Video) }),
+  credits: Credits,
+  translations: z.object({ translations: z.array(Translation) }),
+});
+
+export type TmdbFilm = Partial<Pick<Film, 'trailer' | 'directors' | 'cast' | 'synopsis' | 'posterUrl' | 'posterSize'>>;
 
 /** Earlier lookups by lookupKey, found or not, with when they were made. */
 export type TmdbCache = Record<string, { at: number; film: TmdbFilm | null }>;
@@ -87,6 +95,12 @@ export function tmdbPoster(path: string): Pick<Film, 'posterUrl' | 'posterSize'>
 export function pickTrailer(videos: Video[]): string | undefined {
   const rank = (v: Video) => (v.iso_639_1 === 'no' || v.iso_639_1 === 'nb' ? 0 : 2) + (v.official ? 0 : 1);
   return videos.filter((v) => v.site === 'YouTube' && v.type === 'Trailer').sort((a, b) => rank(a) - rank(b))[0]?.key;
+}
+
+/** The Norwegian overview, else the English one. */
+export function pickSynopsis(overview: string, translations: Translation[]): string | undefined {
+  const norwegian = translations.find((t) => (t.iso_639_1 === 'nb' || t.iso_639_1 === 'no') && t.data.overview.trim());
+  return (norwegian?.data.overview ?? overview).trim() || undefined;
 }
 
 function person(credit: { id: number; name: string }): Person {
@@ -156,12 +170,18 @@ async function lookUp(film: Film, token: string): Promise<TmdbFilm | null> {
   if (!match) return null;
   const movie = await get(
     `/movie/${match.id}`,
-    { append_to_response: 'videos,credits', include_video_language: 'no,nb,en' },
+    { append_to_response: 'videos,credits,translations', include_video_language: 'no,nb,en' },
     MovieData,
     token,
   );
   const poster = match.poster_path ? tmdbPoster(match.poster_path) : {};
-  return { trailer: pickTrailer(movie.videos.results), ...pickCredits(movie.credits), ...poster };
+  const synopsis = pickSynopsis(movie.overview, movie.translations.translations);
+  return {
+    trailer: pickTrailer(movie.videos.results),
+    ...pickCredits(movie.credits),
+    ...(synopsis && { synopsis }),
+    ...poster,
+  };
 }
 
 /** Runs the task on every item, a few at a time. The first error stops the rest and is thrown, once those already started are done. */
@@ -216,9 +236,14 @@ export async function fetchTmdb(
   for (const [id, film] of Object.entries(films)) {
     const tmdb = next[lookupKey(film)]?.film;
     if (!tmdb) continue;
-    // Only films whose source has no poster of its own get TMDB's: Cinemateket's, which show a logo, and the odd Filmweb film
-    const { posterUrl, posterSize, ...details } = tmdb;
-    found[id] = film.posterSize ? details : tmdb;
+    // Only films whose source has no poster or synopsis of its own get TMDB's: Cinemateket's posters, which show a logo,
+    // and Filmweb's synopses
+    const { posterUrl, posterSize, synopsis, ...details } = tmdb;
+    found[id] = {
+      ...details,
+      ...(!film.posterSize && posterUrl && { posterUrl, posterSize }),
+      ...(!film.synopsis && synopsis && { synopsis }),
+    };
   }
   return { films: found, cache: next, lookedUp };
 }

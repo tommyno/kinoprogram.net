@@ -16,7 +16,7 @@ Each source is a file in `src/lib/sources`, listed in `src/lib/sources/index.ts`
 
 The website is built from publicly available data:
 
-- **Filmweb** (`movieinfoqs.filmweb.no/graphql`): showings with times and ticket links, and for each film the poster, synopsis, length, age rating and production year.
+- **Filmweb** (`movieinfoqs.filmweb.no/graphql`): showings with times and ticket links, and for each film the poster, length, age rating and production year.
 - **Cinemateket** (`cinemateket.no/cinemateket-webcal.ics`): showings with times, screen, description and a link to the event.
 - **Cinema Neuf** (`cinemaneuf.no/semesters/…/Program_….tsv`): the student film club's semester program, with times, year, length and a link to the program page.
 - **Deichman** (`deichman.hoopla.no/api/public/v3.0/organizations/915950447/events`): the library's film screenings at Bjørvika, with times, screen and a link to the free tickets.
@@ -24,4 +24,4 @@ The website is built from publicly available data:
 - **OsloMet Filmklubb** (`oslometfilmklubb.no/visninger/index.xml`): the student film club's screenings at P32, read from its RSS feed and each screening's page, with times, year, length, age rating, description and a link to each screening.
 - **Sommerro** (`sommerrohouse.com/kultur/filmopplevelser/`): the hotel's film evenings, read from its film page, with times (when the dinner, brunch or tea package starts), year, description and a link to each series' booking page.
 - **Weird and Wonderful Cinema** (`fienta.com/api/v1/public/events?organizer=8992`): the film club's screenings at Kruttverket on Kroloftet, read from Fienta's public API, with times, year, description and a link to each event's tickets.
-- **TMDB** (`api.themoviedb.org`): trailers, directors and cast for the film pages, and posters for films whose source has none, such as Cinemateket's.
+- **TMDB** (`api.themoviedb.org`): trailers, directors and cast for the film pages, synopses (Norwegian, else English) for films whose source has none, such as Filmweb's, and posters for films whose source has none, such as Cinemateket's.
