@@ -32,8 +32,10 @@ export function parseDate(text: string, today: string): string | null {
   return `${year}-${date}T${m[3].padStart(2, '0')}:${m[4]}:00`;
 }
 
-/** The screenings on the film page. A block that doesn't read as one is left out. */
+/** The screenings on the film page, none when it says so. A block that doesn't read as one is left out. */
 export function parsePage(html: string, today: string): SommerroScreening[] {
+  // "Vi har for øyeblikket ingen filmvisninger på Sommerro", shown in place of the program between seasons
+  if (html.includes('ingen filmvisninger')) return [];
   // The program; the carousel above it repeats the series
   const start = html.indexOf('events-listing-block--big');
   if (start < 0) throw new Error('No program found on the Sommerro page');

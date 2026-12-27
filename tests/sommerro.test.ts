@@ -51,6 +51,10 @@ describe('parsePage', () => {
     ]);
   });
 
+  it('reads none when the page says there are none', () => {
+    expect(parsePage('<p>Vi har for øyeblikket ingen filmvisninger på Sommerro</p>', '2026-12-22')).toEqual([]);
+  });
+
   it('fails when it finds no screenings, rather than showing none', () => {
     expect(() => parsePage('<html></html>', '2026-11-02')).toThrow();
     expect(() => parsePage(page(block('Serpico (1973)', 'Kommer snart')), '2026-11-02')).toThrow();
